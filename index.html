@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1f0e8" />
+    <title>Grubby's Month</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Grubby's Month home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GRUBBY'S MONTH</span>
+        </a>
+        <p class="date-stamp" id="dateStamp"></p>
+      </header>
+
+      <section class="hero" aria-labelledby="monthTitle">
+        <div>
+          <p class="eyebrow">CURRENT MONTH</p>
+          <h1 id="monthTitle"></h1>
+          <p class="month-note" id="monthNote"></p>
+        </div>
+        <div class="hero-actions">
+          <div class="next-up" id="nextUp" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="nextUpText">You're all clear</span>
+          </div>
+          <button class="secondary-button share-open-button" id="openShareButton" type="button">
+            ↗ Share
+          </button>
+          <button class="primary-button" id="addMeetingButton" type="button">
+            <span aria-hidden="true">＋</span> Add meeting
+          </button>
+        </div>
+      </section>
+
+      <section class="calendar-card" aria-label="Monthly calendar">
+        <div class="weekday-row" aria-hidden="true">
+          <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <footer>
+        <p><span class="tiny-mark">G</span> Built to keep Grubby on time.</p>
+        <p>Meetings are saved on this device.</p>
+      </footer>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow" id="formEyebrow">NEW MEETING</p>
+            <h2 id="modalTitle">What's happening?</h2>
+          </div>
+          <button class="icon-button" id="closeModalButton" type="button" aria-label="Close">×</button>
+        </div>
+
+        <form id="meetingForm">
+          <input id="meetingId" type="hidden" />
+          <label>
+            Meeting name
+            <input id="meetingTitle" name="title" type="text" placeholder="e.g. Weekly check-in" maxlength="48" required autofocus />
+          </label>
+          <label>
+            Date
+            <input id="meetingDate" name="date" type="date" required />
+          </label>
+          <div class="time-row">
+            <label>
+              Starts
+              <input id="startTime" name="start" type="time" required />
+            </label>
+            <label>
+              Ends
+              <input id="endTime" name="end" type="time" required />
+            </label>
+          </div>
+          <fieldset class="color-picker">
+            <legend>Meeting color</legend>
+            <label class="color-choice color-lime" aria-label="Lime">
+              <input type="radio" name="color" value="lime" checked />
+              <span></span>
+            </label>
+            <label class="color-choice color-blue" aria-label="Blue">
+              <input type="radio" name="color" value="blue" />
+              <span></span>
+            </label>
+            <label class="color-choice color-purple" aria-label="Purple">
+              <input type="radio" name="color" value="purple" />
+              <span></span>
+            </label>
+            <label class="color-choice color-orange" aria-label="Orange">
+              <input type="radio" name="color" value="orange" />
+              <span></span>
+            </label>
+            <label class="color-choice color-pink" aria-label="Pink">
+              <input type="radio" name="color" value="pink" />
+              <span></span>
+            </label>
+          </fieldset>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="form-actions">
+            <button class="delete-button" id="deleteButton" type="button" hidden>Delete</button>
+            <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Save meeting</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="shareBackdrop" hidden>
+      <section class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">SHARE SELECTED</p>
+            <h2 id="shareTitle">Choose what people see</h2>
+          </div>
+          <button class="icon-button" id="closeShareButton" type="button" aria-label="Close sharing">×</button>
+        </div>
+        <p class="share-intro">Click the meetings you want to share. Everything else stays labeled Private.</p>
+        <div class="share-list" id="shareList"></div>
+        <div class="share-preview" id="sharePreview" hidden>
+          <label for="shareText">Share URL</label>
+          <textarea id="shareText" readonly></textarea>
+        </div>
+        <p class="share-status" id="shareStatus" aria-live="polite"></p>
+        <div class="form-actions share-actions">
+          <button class="secondary-button" id="doneShareButton" type="button">Done</button>
+          <button class="primary-button" id="shareSelectedButton" type="button">Create share URL</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
